@@ -1,8 +1,10 @@
 #include "status.h"
 #include <stdio.h>
 
+#define TOTAL_STATUS 12
+
 void print_status(Status status) {
-    const char *error_strings[9] = {
+    const char *error_strings[TOTAL_STATUS] = {
         "NO_ERROR",
         "ALLOCATION_ERROR",
         "FILE_NOT_FOUND_ERROR",
@@ -11,10 +13,13 @@ void print_status(Status status) {
         "SIZE_TOO_BIG_ERROR",
         "LENGTH_TOO_LONG_ERROR",
         "MISMATCH_EXPECTATION_ERROR",
-        "READ_ERROR"
+        "READ_ERROR",
+        "MAX_LIMIT_COUNT_EXCEEDED_ERROR",
+        "STRING_TOO_LONG_ERROR",
+        "MAX_DIGIT_EXCEEDED_ERROR"
     };
 
-    if (status > 9) {
+    if (status > TOTAL_STATUS) {
         printf("UNKNOWN_ERROR");
         return;
     }

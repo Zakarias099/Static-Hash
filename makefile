@@ -2,13 +2,20 @@ CC = gcc
 CFLAGS = -std=c89 -pedantic-errors -Wall -Wextra -Werror -Wno-conversion -Wno-sign-conversion -I./include/
 TARGET = ./output/main
 SRCS := main.c \
-		char_manip.c \
-		file_loader.c \
-		status.c \
+		utils/char_manip.c \
+		utils/file_loader.c \
+		utils/status.c \
+		utils/parser.c \
+		utils/lexer.c \
+		utils/parsing_error.c \
+		utils/keyword_data.c
 
 HDRS = $(wildcard ./include/*.h)
 
 all: $(TARGET)
+
+debug: CFLAGS += -g
+debug: $(TARGET)
 
 $(TARGET): $(SRCS) $(HDRS)
 	$(CC) $(CFLAGS) $(SRCS) -o $(TARGET)
@@ -16,4 +23,4 @@ $(TARGET): $(SRCS) $(HDRS)
 clean:
 	rm -f $(TARGET)
 
-.PHONY: all clean
+.PHONY: all clean debug
