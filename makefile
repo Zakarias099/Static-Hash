@@ -8,7 +8,11 @@ SRCS := main.c \
 		utils/parser.c \
 		utils/lexer.c \
 		utils/parsing_error.c \
-		utils/keyword_data.c
+		utils/keyword_data.c \
+		utils/vector.c \
+		utils/grouping_buffer.c \
+		utils/column_grouping.c \
+
 
 HDRS = $(wildcard ./include/*.h)
 
